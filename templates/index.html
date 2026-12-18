@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <!-- Dark Navy-Blue Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">EduPortal</span>
+          <span id="sidebar-institution" class="brand-subtitle">St. Xavier Institute</span>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close sidebar">&times;</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="dashboard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/>
+            <rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-section="add-student">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>
+          </svg>
+          <span>Add Student</span>
+        </button>
+
+        <button class="nav-item" data-section="view-students">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+          <span>View Students</span>
+        </button>
+
+        <button class="nav-item" data-section="search-student">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <span>Search Student</span>
+        </button>
+
+        <button class="nav-item" data-section="attendance">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <path d="m9 16 2 2 4-4"/>
+          </svg>
+          <span>Attendance</span>
+        </button>
+
+        <button class="nav-item" data-section="settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.79 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="logout-btn" class="nav-item">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open sidebar">&#9776;</button>
+          <div class="breadcrumb">
+            <span class="muted">Student Management System</span>
+            <span class="sep">/</span>
+            <strong id="topbar-title">Dashboard</strong>
+          </div>
+        </div>
+        <button id="topbar-new-student-btn" class="btn btn-primary btn-sm">+ New Student</button>
+      </header>
+
+      <main class="content-area">
+        <!-- SECTION: DASHBOARD -->
+        <section id="section-dashboard" class="view-section">
+          <div class="section-header">
+            <div>
+              <h1>Welcome back, Academic Coordinator</h1>
+              <p class="subtitle">
+                <span id="dash-institution">St. Xavier Institute of Technology</span> ·
+                Academic Year <span id="dash-year">2026-2027</span> · Live SQLite Analytics
+              </p>
+            </div>
+            <div class="header-actions">
+              <button id="dash-mark-att-btn" class="btn btn-outline">Mark Attendance</button>
+              <button id="dash-add-btn" class="btn btn-primary">+ Add Student</button>
+            </div>
+          </div>
+
+          <div id="empty-db-banner" class="card empty-banner hidden">
+            <div>
+              <h3>Your student database is ready</h3>
+              <p>No student records exist yet. Add your first student or load the 5 sample student records.</p>
+            </div>
+            <div class="header-actions">
+              <button id="seed-sample-btn" class="btn btn-outline">Load 5 Sample Students</button>
+              <button id="empty-add-btn" class="btn btn-primary">Add First Student</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Students</span>
+              <strong id="kpi-total" class="kpi-value tabular-nums">0</strong>
+              <span class="kpi-note">Registered in SQLite</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Active Students</span>
+              <strong id="kpi-active" class="kpi-value text-green tabular-nums">0</strong>
+              <span class="kpi-note">Currently enrolled</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Students On Hold</span>
+              <strong id="kpi-hold" class="kpi-value text-amber tabular-nums">0</strong>
+              <span class="kpi-note">Temporarily paused</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Graduated Students</span>
+              <strong id="kpi-graduated" class="kpi-value text-blue tabular-nums">0</strong>
+              <span class="kpi-note">Completed program</span>
+            </div>
+          </div>
+
+          <!-- Daily Attendance Summary Panel -->
+          <div class="card attendance-summary-card">
+            <div class="card-header">
+              <div>
+                <h2>Daily Attendance Summary</h2>
+                <p class="muted-sm">
+                  Date: <span id="dash-att-date" class="mono"></span> ·
+                  <span id="dash-att-marked" class="tabular-nums">0 of 0 students marked</span>
+                </p>
+              </div>
+              <button id="open-att-register-btn" class="link-btn">Open Attendance Register &rarr;</button>
+            </div>
+            <div class="att-summary-grid">
+              <div>
+                <span class="att-label text-green">Present</span>
+                <strong id="dash-att-present" class="att-val tabular-nums">0</strong>
+              </div>
+              <div>
+                <span class="att-label text-red">Absent</span>
+                <strong id="dash-att-absent" class="att-val tabular-nums">0</strong>
+              </div>
+              <div>
+                <span class="att-label text-amber">Late</span>
+                <strong id="dash-att-late" class="att-val tabular-nums">0</strong>
+              </div>
+              <div>
+                <span class="att-label muted-sm">Attendance Rate</span>
+                <strong id="dash-att-rate" class="att-val text-blue tabular-nums">0%</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Student Enrollment Overview</h2>
+                  <p class="muted-sm">Distribution by year of study</p>
+                </div>
+              </div>
+              <div id="year-chart" class="bar-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Department-Wise Distribution</h2>
+                  <p class="muted-sm">Enrolled students per department</p>
+                </div>
+              </div>
+              <div id="department-chart" class="dept-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: ADD / EDIT STUDENT -->
+        <section id="section-add-student" class="view-section hidden">
+          <div class="section-header">
+            <div>
+              <h1 id="form-heading">Add New Student</h1>
+              <p id="form-subheading" class="subtitle">Register a new student record into SQLite.</p>
+            </div>
+            <button id="form-back-btn" class="btn btn-outline">&larr; Back to Records</button>
+          </div>
+
+          <form id="student-form" class="card form-card" novalidate>
+            <input type="hidden" id="edit-record-id" value="" />
+            <div id="form-error-box" class="alert-error hidden" role="alert"></div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="f-student-id">Student ID *</label>
+                <div class="input-with-btn">
+                  <input type="text" id="f-student-id" placeholder="e.g. STU-2026-001" required />
+                  <button type="button" id="auto-id-btn" class="btn btn-outline btn-sm">Auto</button>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="f-full-name">Full Name *</label>
+                <input type="text" id="f-full-name" placeholder="e.g. Janani V" required />
+              </div>
+
+              <div class="form-group">
+                <label for="f-email">Email Address *</label>
+                <input type="email" id="f-email" placeholder="e.g. janani.v@college.edu" required />
+              </div>
+
+              <div class="form-group">
+                <label for="f-phone">Phone Number *</label>
+                <input type="tel" id="f-phone" placeholder="e.g. 9876543210" required />
+              </div>
+
+              <div class="form-group">
+                <label for="f-gender">Gender *</label>
+                <select id="f-gender">
+                  <option value="Female">Female</option>
+                  <option value="Male">Male</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="f-dob">Date of Birth *</label>
+                <input type="date" id="f-dob" value="2005-01-15" required />
+              </div>
+
+              <div class="form-group">
+                <label for="f-department">Department *</label>
+                <select id="f-department">
+                  <option value="CSE">CSE</option>
+                  <option value="IT">IT</option>
+                  <option value="ECE">ECE</option>
+                  <option value="AIML">AIML</option>
+                  <option value="EEE">EEE</option>
+                  <option value="MECH">MECH</option>
+                  <option value="CIVIL">CIVIL</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="f-course">Course *</label>
+                <input type="text" id="f-course" placeholder="e.g. Python, Java, Machine Learning" required />
+              </div>
+
+              <div class="form-group">
+                <label for="f-year">Year of Study *</label>
+                <select id="f-year">
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="f-status">Student Status *</label>
+                <select id="f-status">
+                  <option value="Active">Active</option>
+                  <option value="On Hold">On Hold</option>
+                  <option value="Graduated">Graduated</option>
+                </select>
+              </div>
+
+              <div class="form-group full-span">
+                <label for="f-address">Address *</label>
+                <textarea id="f-address" rows="3" placeholder="Enter residential address" required></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="form-cancel-btn" class="btn btn-outline">Cancel</button>
+              <button type="submit" id="form-submit-btn" class="btn btn-primary">Add Student</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- SECTION: VIEW STUDENTS -->
+        <section id="section-view-students" class="view-section hidden">
+          <div class="section-header">
+            <div>
+              <h1>Student Records</h1>
+              <p class="subtitle">Browse, edit, or delete student records saved in SQLite.</p>
+            </div>
+            <button id="records-add-btn" class="btn btn-primary">+ Add Student</button>
+          </div>
+
+          <div class="card toolbar-card">
+            <input type="text" id="table-filter-input" class="search-input" placeholder="Filter by ID, name, email, department, or course..." />
+            <select id="table-status-filter" class="select-sm">
+              <option value="All">All Statuses</option>
+              <option value="Active">Active</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+
+          <div class="card table-card">
+            <div id="students-empty-state" class="empty-state hidden">
+              <h3>No student records found</h3>
+              <p>Add your first student or load the 5 sample student records.</p>
+            </div>
+            <div class="table-wrap">
+              <table id="students-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: SEARCH STUDENT -->
+        <section id="section-search-student" class="view-section hidden">
+          <div class="section-header">
+            <div>
+              <h1>Search Student</h1>
+              <p class="subtitle">Partial matching across Student ID, Name, Email, Department, and Course.</p>
+            </div>
+          </div>
+
+          <form id="search-form" class="card toolbar-card">
+            <input type="text" id="search-query-input" class="search-input" placeholder='Try "Jan", "CSE", "Python", or "STU-2026-001"...' />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="card table-card">
+            <div id="search-empty-state" class="empty-state hidden">
+              <h3>No students found.</h3>
+              <p>No student records matched your search query.</p>
+            </div>
+            <div class="table-wrap">
+              <table id="search-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Course</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="search-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: ATTENDANCE TRACKING -->
+        <section id="section-attendance" class="view-section hidden">
+          <div class="section-header">
+            <div>
+              <h1>Attendance Tracking</h1>
+              <p class="subtitle">Mark students Present, Absent, or Late and save daily records to SQLite.</p>
+            </div>
+            <div class="header-actions">
+              <button id="mark-all-present-btn" class="btn btn-outline">Mark All Present</button>
+              <button id="save-attendance-btn" class="btn btn-primary">Save Attendance</button>
+            </div>
+          </div>
+
+          <div class="card toolbar-card att-toolbar">
+            <div class="att-controls">
+              <label for="att-date-input">Date</label>
+              <input type="date" id="att-date-input" class="mono" />
+              <label for="att-dept-filter">Department</label>
+              <select id="att-dept-filter" class="select-sm">
+                <option value="All">All Departments</option>
+              </select>
+            </div>
+            <div class="att-counters">
+              <span>Present: <strong id="att-count-present" class="text-green tabular-nums">0</strong></span>
+              <span>Absent: <strong id="att-count-absent" class="text-red tabular-nums">0</strong></span>
+              <span>Late: <strong id="att-count-late" class="text-amber tabular-nums">0</strong></span>
+              <span>Rate: <strong id="att-count-rate" class="text-blue tabular-nums">0%</strong></span>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div id="att-empty-state" class="empty-state hidden">
+              <h3>No students available for attendance</h3>
+              <p>Add students first so they appear in the daily attendance register.</p>
+            </div>
+            <div class="table-wrap">
+              <table id="attendance-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Attendance Status</th>
+                    <th>Remarks</th>
+                  </tr>
+                </thead>
+                <tbody id="attendance-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Saved Attendance History</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th class="text-right">Present</th>
+                    <th class="text-right">Absent</th>
+                    <th class="text-right">Late</th>
+                    <th class="text-right">Total Marked</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="att-history-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: SETTINGS -->
+        <section id="section-settings" class="view-section hidden">
+          <div class="section-header">
+            <div>
+              <h1>Settings</h1>
+              <p class="subtitle">Configure institution preferences and load sample student records.</p>
+            </div>
+          </div>
+
+          <form id="settings-form" class="card form-card">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="s-institution">Institution Name</label>
+                <input type="text" id="s-institution" required />
+              </div>
+              <div class="form-group">
+                <label for="s-academic-year">Academic Year</label>
+                <input type="text" id="s-academic-year" required />
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Sample Dataset</h2>
+                <p class="muted-sm">Insert Janani V, Arun Kumar, Priya S, Rahul M, and Divya R for testing.</p>
+              </div>
+              <button id="settings-seed-btn" class="btn btn-outline">Load Sample Students</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        Student Management System – Manage • Organize • Inspire
+      </footer>
+    </div>
+  </div>
+
+  <!-- Logout Screen -->
+  <div id="logout-screen" class="logout-screen hidden">
+    <div class="card logout-card">
+      <h2>You have signed out</h2>
+      <p>Your student and attendance records remain saved in SQLite.</p>
+      <button id="sign-back-in-btn" class="btn btn-primary">Sign Back In</button>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3>Delete Student Record</h3>
+      <p id="delete-modal-text">Are you sure you want to delete this student?</p>
+      <div class="modal-actions">
+        <button id="delete-cancel-btn" class="btn btn-outline">Cancel</button>
+        <button id="delete-confirm-btn" class="btn btn-danger">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
